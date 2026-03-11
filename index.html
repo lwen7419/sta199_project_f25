@@ -1,0 +1,902 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.7.33">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="Sydney Okeke">
+<meta name="author" content="Julia Wischnevsky">
+<meta name="author" content="Lida Wen">
+
+<title>Exploring Government Expenditures Correlation on School Life Expectency in West Africa – Bee Gees</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+  margin-bottom: 0em;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-ea385d0e468b0dd5ea5bf0780b1290d9.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-bc185b5c5bdbcb35c2eb49d8a876ef70.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-ea385d0e468b0dd5ea5bf0780b1290d9.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-e9d464491a0c56b1b1d067deed92ce9d.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-e0d947905fb34ee26cff0e93f0cee418.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-e9d464491a0c56b1b1d067deed92ce9d.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+
+</head>
+
+<body class="nav-fixed fullcontent quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+      // Hack to workaround the fact that safari doesn't
+      // properly recolor the scrollbar when toggling (#1455)
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        window.scrollTo(0, 1);
+        setTimeout(() => {
+          window.scrollTo(0, 0);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="./index.html">
+    <span class="navbar-title">Bee Gees</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link active" href="./index.html" aria-current="page"> 
+<span class="menu-text">Home</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./presentation.pdf"> 
+<span class="menu-text">Presentation</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./proposal.html"> 
+<span class="menu-text">Proposal</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./about.html"> 
+<span class="menu-text">About</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./contract.html"> 
+<span class="menu-text">Contract</span></a>
+  </li>  
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://github.com/sta199-f25/project-beegees.git"> <i class="bi bi-github" role="img">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode"><i class="bi"></i></a>
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Exploring Government Expenditures Correlation on School Life Expectency in West Africa</h1>
+<p class="subtitle lead">Report</p>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    <div>
+    <div class="quarto-title-meta-heading">Authors</div>
+    <div class="quarto-title-meta-contents">
+             <p>Sydney Okeke </p>
+             <p>Julia Wischnevsky </p>
+             <p>Lida Wen </p>
+          </div>
+  </div>
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="abstract" class="level2">
+<h2 class="anchored" data-anchor-id="abstract">Abstract</h2>
+<p>Aware that Western Africa is home to the world’s youngest population, we explored whether government expenditures on different levels of education (primary, secondary, tertiary) between 2010-2023 relates to the expected length of education, on average, for male and female students. Comparing Côte d’Ivoire, Guinea, Mali, Mauritania, and Senegal, we modeled the relationship between countries’ spending on each level of education over time vs the school life expectancy by gender, visualized school life expectancy by country split by gender over time and education spending split by level of education over time, and calculated and modeled the average school life expectancy by gender by country and the average spending on each level of education by country. Ultimately, we found that female students’ school life expectancies in all five countries had mildly positive correlations with spending on every level of education, but no such correlation was found with male students’ school life expectancies; male students had weak or negative correlations.</p>
+</section>
+<section id="introduction" class="level2">
+<h2 class="anchored" data-anchor-id="introduction">Introduction</h2>
+<p>We believe education worldwide is of the utmost importance, and since Africa is currently home to the youngest population in the world, widespread and equitable education efforts for children of all genders is especially crucial on this continent.</p>
+<p>We hope to explore the relationship between government spending on education (specifically comparing primary, secondary, and tertiary education) and the expected length of schooling for male and female across five Western African nations. The nations were selected because they all had an educational policy change between the years of 2010 and 2023, and they contained all the data needed for analysis.</p>
+<p>We plan to research: does government expenditure on different levels of education in Western African countries correlate with the expected length of children’s education by gender?</p>
+<p>Hence, we chose a dataset collected by UNESCO <span class="citation" data-cites="unesco_educ">(<a href="#ref-unesco_educ" role="doc-biblioref">UNESCO Institute for Statistics 2025b</a>)</span> and the World Bank <span class="citation" data-cites="wrldbank_educ">(<a href="#ref-wrldbank_educ" role="doc-biblioref">World Bank 2025b</a>)</span> and compiled by Lydia70 called “Education in Africa” <span class="citation" data-cites="afric_educ">(<a href="#ref-afric_educ" role="doc-biblioref">Lydia70 2025</a>)</span>.</p>
+<p>We hypothesize that tertiary education spending will have the strongest positive correlation with length of education for both boys and girls, but we expect that spending on education across primary and secondary education will also positively correlate with boys and girls’ length of education.With regard to gender differences, we expect boys to have longer educational life expectancies than girls. We also hypothesize that the higher the percentage of a county’s GDP that goes toward education, the more equal the lengths of education will be for boys and girls in that country.</p>
+</section>
+<section id="data" class="level2">
+<h2 class="anchored" data-anchor-id="data">Data</h2>
+<p>This dataset is available on Kaggle, a data science competition platform, and was created by user Lydia70 <span class="citation" data-cites="afric_educ">(<a href="#ref-afric_educ" role="doc-biblioref">Lydia70 2025</a>)</span>. The original data was collected and published by the UNESCO Data Browser<span class="citation" data-cites="unesco_educ">(<a href="#ref-unesco_educ" role="doc-biblioref">UNESCO Institute for Statistics 2025b</a>)</span> and the World Bank<span class="citation" data-cites="wrldbank_educ">(<a href="#ref-wrldbank_educ" role="doc-biblioref">World Bank 2025b</a>)</span>. The UNESCO Institute for Statistics collects their data through annual questionnaires sent to countries’ official authorities, as well as from other organizations that collect data directly such as the Organization for Economic Cooperation and Development <span class="citation" data-cites="uis_info">(<a href="#ref-uis_info" role="doc-biblioref">UNESCO Institute for Statistics 2025a</a>)</span>.The World Bank gets most of their data through its member countries’ national statistics, and cleans the data to make each country’s data comparable <span class="citation" data-cites="wrldbank_info">(<a href="#ref-wrldbank_info" role="doc-biblioref">World Bank 2025a</a>)</span>.</p>
+<p>To analyze this data, we only worked with the following initial variables from the dataset: the categorical country variable, the categorical year variable, government_expenditure_on_primary_education_as_a_percentage_of_gdp_percent (a numeric variable noting the percentage of a given country’s GDP that was spent on primary education that year), government_expenditure_on_secondary_education_as_a_percentage_of_gdp_percent (a numeric variable noting the percentage of a given country’s GDP that was spent on secondary education that year), government_expenditure_on_tertiary_education_as_a_percentage_of_gdp_percent (a numeric variable noting the percentage of a given country’s GDP that was spent on tertiary education that year), school_life_expectancy_primary_to_tertiary_male_years (a numeric variable detailing the average length, in years, of a male’s education in a given country that year), and school_life_expectancy_primary_to_tertiary_female_years (a numeric variable detailing the average length, in years, of a female’s education in a given country that year).</p>
+<p>We first decided to clean the data frame with the clean_names function to make sure that our variables were readable and consistent across the data frame, and we assigned the cleaned data back to the original african_educ_raw dataframe.</p>
+<p>Then, we created a vector (w_afr_countries) with just the West African countries so that we could limit the scope of our research to those countries.</p>
+<p>After, we created a new data frame called w_african_educ that contained the data from african_educ_raw that that had been filtered to only include countries in West Africa, and we mutated government_expenditure_on_primary_education_as_a_percentage_of_gdp_percent, government_expenditure_on_secondary_education_as_a_percentage_of_gdp_percent, government_expenditure_on_tertiary_education_as_a_percentage_of_gdp_percent, school_life_expectancy_primary_to_tertiary_male_years, and school_life_expectancy_primary_to_tertiary_female_years, into numerical variables.</p>
+<p>To make our data more manageable, we renamed school_life_expectancy_primary_to_tertiary_male_years as “male” and school_life_expectancy_primary_to_tertiary_female_years as “female,” which enabled us to pivot longer and create a gendered breakdown of our new variable: school_life_expectancy.</p>
+<p>We dropped all NAs on this and then assigned these changes to a new dataframe called w_african_educ_long. To further wrangle the data, we renamed government_expenditure_on_primary_education_as_a_percentage_of_gdp_percent as “primary,” government_expenditure_on_secondary_education_as_a_percentage_of_gdp_percent as “secondary,” and government_expenditure_on_tertiary_education_as_a_percentage_of_gdp_percent as “tertiary.” We once again pivoted longer to break up our new column, educ_spending_gdp, into three levels of education_type: primary, secondary, and tertiary. These edits were assigned to another new dataframe called w_african_educ_longer_gdp.</p>
+<p>We then cleaned this dataframe by selecting only the variables we planned to use in our analysis: country, year, gender, school_life_expectancy, education_type, educ_spending_gdp. We assigned this to a new dataframe, w_african_educ_longer_gdp_cleaned.</p>
+<p>Once we decided that the countries we planned to focus on most closely were Cote d’Ivoire, Guinea, Mali, Mauritania, and Senegal (seeing as they all had educational reforms in the time period during which the data was collected (2010-2023), as well as all had relatively complete data), we filtered w_african_educ_longer_gdp_cleaned for those countries and reassigned the filtered data to a new dataset called select_educ_combined, which we used for the majority of our exploratory analyses.&nbsp;</p>
+<p>We also created some different versions of the select_educ_combined dataset for specific analyses. For example, in order to calculate correlations we filtered out NAs in the educ_spending_gdp and school_life_expectancy columns, later reassigning it to a new dataset called select_educ_combined_clean.</p>
+<p>In order to create a line chart looking at percent of GDP spent on education by country over time (and, specifically, to make the lines continuous), we grouped by, arranged, and mutated the dataset to create an interpolated dataset (“select_educ_combined_interpolated”) that approximated where the point might be for NA values.&nbsp;</p>
+<p>While our initial analyses explored different variables within each country over time, we also decided to average the male and female school life expectancy, as well as percent of GDP spent on each level of education, in order to more clearly draw cross-country comparisons. To do so, we created a new dataset called educ_spending_and_length_averaged, which took the data from select_educ_combined and found the mean of values in each aforementioned category from 2010-2023.</p>
+<p>We cleaned out the NAs, and reassigned this to a new dataset, cleaned_educ_averages, which we used for the rest of our analyses that compared averages of different measures across countries.</p>
+<p><strong>Figure 1</strong></p>
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="index_files/figure-html/facet-grid-educ-type-by-gender-1.png" class="img-fluid figure-img" width="864"></p>
+</figure>
+</div>
+</div>
+</div>
+<p><strong>Table 1: Correlation between Education Spending and School-Life Expectancy</strong></p>
+<div class="cell">
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 0.02140318</code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 6 × 4
+  gender education_type cor_value cor_squared
+  &lt;chr&gt;  &lt;chr&gt;              &lt;dbl&gt;       &lt;dbl&gt;
+1 female primary          0.409     0.167    
+2 female secondary        0.370     0.137    
+3 female tertiary         0.422     0.178    
+4 male   primary         -0.0790    0.00624  
+5 male   secondary       -0.225     0.0505   
+6 male   tertiary        -0.00808   0.0000653</code></pre>
+</div>
+</div>
+<p><strong>Figure 2</strong></p>
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="index_files/figure-html/line-chart-sle-by-country-and-gender-over-time-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<p><strong>Figure 3</strong></p>
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="index_files/figure-html/line-chart-gdp-by-country-over-time-1.png" class="img-fluid figure-img" width="768"></p>
+</figure>
+</div>
+</div>
+</div>
+<p><strong>Figure 4</strong></p>
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="index_files/figure-html/avg-school-life-expectancy-by-country-and-gender-on-barplot-1.png" class="img-fluid figure-img" width="768"></p>
+</figure>
+</div>
+</div>
+</div>
+<p><strong>Figure 5</strong></p>
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="index_files/figure-html/avg-spending_gdp-by-country-and-eductype-on-barplot-1.png" class="img-fluid figure-img" width="768"></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="analysis" class="level2">
+<h2 class="anchored" data-anchor-id="analysis">Analysis</h2>
+<p>Our research project focuses on answering the research question: does government expenditure on different levels of education in West African countries correlate with the female and male expected length of education, and if so, how? We used a dataset that includes government expenditure as percentage of GDP and female and male school-life expectancy between 2010 and 2023 <span class="citation" data-cites="afric_educ">(<a href="#ref-afric_educ" role="doc-biblioref">Lydia70 2025</a>)</span>. In figure 1, which directly answers our research question, both variables (% GDP spent and female/male school-life expectancy) are continuous. Thus, we used correlation analysis to understand their linear relationships in table 1.</p>
+<p>Correlation measures the strength and direction of a linear association between two numerical variables; positive correlation means higher values of one variable tend to be associated with higher values of the other, and negative correlation means higher values of one variable tend to be associated with lower values of the other; values closer to zero suggest weaker linear relationship, while values closer to one suggest stronger linear relationship; finally, correlation does not imply causation. To make patterns of correlation easier to interpret across and within categories, we faceted figure 1’s visualization and correlation by gender and education level.</p>
+<p>Percentage of country GDP spent on education is weakly to moderately positively correlated with female school-life expectancy, while that of male school-life expectancy has little to no correlation. Within education levels, correlation between percentage of GDP spent and school-life expectancy differ notably between male and female. Firstly, the percentage of GDP spent on education is moderately positively correlated with female school-life expectancy. For female primary, secondary, and tertiary education, the correlation values are ~0.41, ~0.37, and ~0.42 for primary, secondary, and tertiary, respectively.</p>
+<p>All correlation values between percentage of GDP spent on education and female school-life expectancy fall similarly in the range of 0.05 difference in correlation. Secondly, back to figure 1, the percentage of GDP spent on education was weakly or not at all correlated with male school-life expectancy, with ~ -0.08 ~-0.22, and ~-0.01 as their correlation values for primary, secondary, and tertiary education spending. Interestingly, the percentage of GDP spent on secondary education was weakly to moderately yet negatively correlated with male school-life expectancy. From figures 2 and 3, which visualize trends of spending on education as a percentage of GDP, we can see spending on education by year and by country fluctuates overtime, although with a general slow upward trend. Higher correlation values in female school-life expectancy than male school-life expectancy for here means that fluctuation is reflected more tightly for female school-life expectancy than in male school-life expectancy, where their school-life expectancy fluctuates more independently from education spending.</p>
+<p>Answering the research question, government expenditure on different levels of education in the five countries with most coherent data indeed moderately and positively correlates with female school-life expectancy. On the other hand, government expenditure on different levels of education has almost none, and if so, a weak and negative correlation, with male school-life expectancy. Interestingly, the education level in which the percentage of GDP is spent changes little in correlation value between the percentage of GDP spent and female education-life expectancy, while education level in which percentage of GDP is spent and male school life expectancy differs in correlation drastically. Thus, government expenditure on education as a percentage of GDP has a positive correlation with female school-life expectancy, but government expenditure on secondary education has negative correlation with male school-life expectancy, and government expenditure on primary and tertiary education has almost no correlation with male school-life expectancy.</p>
+<p>However, to understand the case of each country, we also created figures 4 and 5 visualizing average SLE by gender and average percent of GDP spent on each level of education across countries; here we also see a more nuanced analysis, that gender differences are not consistently significant across all countries. Mauritania and Cote d’Ivoire’s female school life expectancy is slightly lower than male school life expectancy, but the overlapping error bars show that such difference is not statistically distinguishable. Furthermore, Senegal’s female school life expectancy is slightly higher than male school life expectancy, but similarly has statistically indistinguishable difference. Mali and Guinea, on the other hand, have statistically distinguishable gender differences, where female school life expectancy is noticeably lower than male school life expectancy. Looking figure 5 for Mali and Guinea, and the rest of the countries with less distinguishable gender disparities, we can see that gender gaps do not necessarily close for countries with higher education spending or even for countries with less spending variance (shown from the error bars). For instance, Mali has one of the highest education spending primary and secondary, with primary and secondary education spending statistically indistinguishable from those of Senegal and Cote d’Ivoire, but Mali is also one of the only countries with a notable gender disparity in school-life expectancy. Combining our findings from figure 5 with our previous observation from the figure 4, we can say this: although countries with less gender disparity (when female school-life expectancy is higher than that of males) do not necessarily spend more than countries with more gender disparity, education spending is positively correlated with female school life expectancy.</p>
+<p>Compared to our hypotheses, these results support only half of our original hypothesis. From figure 1, we can see tertiary education spending has the strongest positive correlation with female school life expectancy, and all education levels’ spending have positive correlation with female school life expectancy, but they all have none or weak negative correlation with male school life expectancy. Furthermore, from figure 4, male students have, on average, a slightly higher educational life expectancy, but only Mali and Guinea have a statistically distinguishable higher male school life expectancy, whereas other countries’ male and female educational life expectancy are statistically indistinguishable. Finally, from figures 4 and 5, we see that countries with higher percentages of GDP spent on education do not necessarily have lower gender disparity.</p>
+</section>
+<section id="discussion" class="level2">
+<h2 class="anchored" data-anchor-id="discussion">Discussion</h2>
+<p>From our research question, we were able to learn that spending for primary, secondary, and tertiary education had a mild positive correlation with average length of education for female students, while no clear conclusion could be made for males on any level of educational spending. Our correlation table supports these findings: female students had correlations between 0.370 and 0.422 and male students had correlations between -0.225 and -0.0790.</p>
+<p>There were several limitations to our analysis including that it is not generalizable to all West African countries due to our small sample size of five countries. In addition, we observed low correlations between government spending and males’ school life expectancy lead to weak or negligible correlations, and our data did not separate spending by gender which could add in a confounding variable depending on if there are disparities in gender based spending. Furthermore, we would like to note that our analyses find that the correlation is modest (all below 0.5) and does not necessarily imply practical significance.</p>
+<p>Thus, this analysis would be more precise if we did have a metric on gender-based expenditures, used linear regression models to see how well government spending on different levels of education predicts school life-expectency, and had more coherent and complete data (with less N/A’s and more countries that have coherent enough data recorded to analyze) from West African countries.</p>
+<p>Future work could include joining data from other datasets that contain major educational reforms and possibly more coherent data records in West African countries from 2010-2023. This data would allow us to assess how educational reforms correlate with spending; assessing our underlying assumption that major educational reforms would correlate with increases in government spending.</p>
+
+
+
+</section>
+
+<div id="quarto-appendix" class="default"><section class="quarto-appendix-contents" role="doc-bibliography" id="quarto-bibliography"><h2 class="anchored quarto-appendix-heading">References</h2><div id="refs" class="references csl-bib-body hanging-indent" data-entry-spacing="0" role="list">
+<div id="ref-afric_educ" class="csl-entry" role="listitem">
+Lydia70. 2025. <span>“Education in Africa.”</span> 2025. <a href="https://github.com/Lydia70/Education-in-Africa/blob/main/Education%20in%20General.csv">https://github.com/Lydia70/Education-in-Africa/blob/main/Education%20in%20General.csv</a>.
+</div>
+<div id="ref-uis_info" class="csl-entry" role="listitem">
+UNESCO Institute for Statistics. 2025a. <span>“Education and Literacy Page.”</span> 2025. <a href="https://www.uis.unesco.org/en/themes/education-literacy">https://www.uis.unesco.org/en/themes/education-literacy</a>.
+</div>
+<div id="ref-unesco_educ" class="csl-entry" role="listitem">
+———. 2025b. <span>“UIS Data Browser.”</span> 2025. <a href="https://databrowser.uis.unesco.org/browser">https://databrowser.uis.unesco.org/browser</a>.
+</div>
+<div id="ref-wrldbank_info" class="csl-entry" role="listitem">
+World Bank. 2025a. <span>“About: World Bank Open Data.”</span> 2025. <a href="https://data.worldbank.org/about">https://data.worldbank.org/about</a>.
+</div>
+<div id="ref-wrldbank_educ" class="csl-entry" role="listitem">
+———. 2025b. <span>“Education Statistics: All Indicators (EdStats) DataBank.”</span> 2025. <a href="https://databank.worldbank.org/source/education-statistics-%5E-all-indicators">https://databank.worldbank.org/source/education-statistics-%5E-all-indicators</a>.
+</div>
+</div></section></div></main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const a = window.document.createElement('a');
+      a.classList.add('top-right');
+      a.classList.add('quarto-color-scheme-toggle');
+      a.href = "";
+      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      a.appendChild(i);
+      window.document.body.appendChild(a);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+        const codeEl = trigger.previousElementSibling.cloneNode(true);
+        for (const childEl of codeEl.children) {
+          if (isCodeAnnotation(childEl)) {
+            childEl.remove();
+          }
+        }
+        return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>
